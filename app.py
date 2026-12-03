@@ -79,11 +79,13 @@ def devolver_item(id):
 
 @app.route("/itens/<int:id>", methods= ["DELETE"])
 def deletar_item(id):
+    print("id recebido para exluir:", id)
     conn = conectar()
     cursor = conn.cursor()
 
     sql = "DELETE FROM itens WHERE id = %s"
     cursor.execute(sql, (id,))
+    print("Linhas afetadas:", cursor.rowcount)
     conn.commit()
 
     linhas_afetadas = cursor.rowcount
