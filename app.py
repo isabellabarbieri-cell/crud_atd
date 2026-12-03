@@ -3,7 +3,7 @@ from flask_cors import CORS
 from conexao import conectar
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, resources={r"/*": {"origins=": "http://127.0.0.1"}})
 
 @app.route("/itens", methods=["GET"])
 def listar_itens():
@@ -95,7 +95,7 @@ def deletar_item(id):
     if linhas_afetadas == 0:
         return jsonify({"erro": "Item não encontrado."}), 404
     
-    return jsonify ({"mensagem:" "Item removido do sistema."}), 200
+    return jsonify ({"mensagem": "Item removido do sistema."}), 200
 
 if __name__ == "__main__":
     app.run(debug=True, port= 5000)
